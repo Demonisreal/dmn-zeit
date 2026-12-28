@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:24-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 AS build
+FROM node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS build
 RUN corepack enable
 WORKDIR /repo
 
@@ -19,7 +19,7 @@ RUN pnpm --filter @zeit/shared build \
 	&& pnpm --filter @zeit/rules build \
 	&& pnpm --filter @zeit/web build
 
-FROM caddy:2-builder@sha256:aef223d1f943bc12a29a9e0a0a73983aa19a36672daede7507da4201a6b1016a AS caddy
+FROM caddy:2-builder@sha256:409a9e515de42fb07fda78ac23b0c37f75d6a039858c399cad3de5c1c97eeeeb AS caddy
 ARG CADDY_VERSION=2.11.7
 RUN xcaddy build v${CADDY_VERSION} --replace golang.org/x/net=golang.org/x/net@v0.62.0 --replace github.com/go-jose/go-jose/v4=github.com/go-jose/go-jose/v4@v4.1.6 --output /usr/bin/caddy
 
